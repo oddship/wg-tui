@@ -25,7 +25,9 @@ When a refresh removes the selected target, selection clears. Choose another tar
 
 ## Search
 
-Printable keys edit the query, including browse shortcuts such as `p`, `t`, and `s`. Up/Down moves selection without leaving search; native Page Up/Page Down pages through results. Enter connects. Printable navigation aliases remain text input; `ctrl+f` stays with the search editor for cursor movement. Escape leaves search and retains the query. Escape again in browse mode clears it.
+Search is focused when `wgt` starts, so you can type a query immediately. Press Escape to reach the browse shortcuts.
+
+Printable keys edit the query, including browse shortcuts such as `p`, `t`, and `s`. Up/Down or `ctrl+k`/`ctrl+j` moves selection without leaving search; native Page Up/Page Down pages through results. Enter connects. Printable navigation aliases remain text input; `ctrl+f` stays with the search editor for cursor movement. Escape leaves search and retains the query. Escape again in browse mode clears it.
 
 ## Profile picker
 

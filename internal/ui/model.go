@@ -2,8 +2,10 @@ package ui
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"reflect"
 	"strings"
@@ -131,7 +133,7 @@ type configSavedMsg struct {
 
 const (
 	searchPlaceholderIdle    = "Type / to search targets"
-	searchPlaceholderFocused = "Type to search - esc to exit"
+	searchPlaceholderFocused = "Type to search - ctrl+j/k to move, esc to exit"
 	recentTargetLimit        = 10
 	recentTargetMarker       = "↺"
 )
@@ -258,6 +260,7 @@ func (m Model) handleLoaded(msg loadedMsg) (tea.Model, tea.Cmd) {
 	m.applyConfig(msg.cfg)
 	m.recoveryNotice = msg.notice
 	m.startupBlocked = msg.migrationFailed
+	m.focusSearch("")
 	return m.showCached(msg.snapshot, msg.state, msg.status)
 }
 
@@ -331,6 +334,9 @@ func (m Model) handleConfigSaved(msg configSavedMsg) (tea.Model, tea.Cmd) {
 		m.recoveryNotice = msg.notice
 	}
 	m.status = msg.status
+	if m.mode == modeOnboarding {
+		m.focusSearch("")
+	}
 	m.mode = modeBrowse
 	m.formStatus = ""
 	return m, cmd
@@ -345,7 +351,20 @@ func (m Model) handleSSHFinished(msg sshpkg.ExecFinishedMsg) (tea.Model, tea.Cmd
 	} else {
 		m.status = firstNonEmpty(msg.Status, "ssh session ended")
 	}
+	if m.cfg.UI.QuitAfterSSH && sshSessionEnded(msg.Err) {
+		m.stopTunnel()
+		return m, tea.Quit
+	}
 	return m, nil
+}
+
+// sshSessionEnded is false when ssh itself failed (exit 255 or no exit status).
+func sshSessionEnded(err error) bool {
+	if err == nil {
+		return true
+	}
+	var exitErr *exec.ExitError
+	return errors.As(err, &exitErr) && exitErr.ExitCode() != 255
 }
 
 func (m Model) handleRsyncFinished(msg rsyncFinishedMsg) (tea.Model, tea.Cmd) {
@@ -418,10 +437,10 @@ func (m Model) updateBrowse(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 
 func (m Model) updateBrowseWhileSearching(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 	switch {
-	case msg.Type == tea.KeyUp:
+	case msg.Type == tea.KeyUp, msg.Type == tea.KeyCtrlK:
 		m.moveSelection(-1)
 		return m, nil
-	case msg.Type == tea.KeyDown:
+	case msg.Type == tea.KeyDown, msg.Type == tea.KeyCtrlJ:
 		m.moveSelection(1)
 		return m, nil
 	// Aliases like ctrl+f stay with the search input for cursor movement.

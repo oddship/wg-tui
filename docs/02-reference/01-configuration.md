@@ -102,6 +102,7 @@ ui::
   target_contrast: "normal"
   approval_open_mode: "ask"
   approval_open_command: "xdg-open %s"
+  quit_after_ssh: false
 
 keys::
   up::
@@ -160,6 +161,10 @@ Examples:
 - `xdg-open %s`
 - `open %s` on macOS (the default `xdg-open` is intended for Linux)
 - `firefox --new-window '%s'`
+
+## After an SSH session
+
+`ui.quit_after_ssh` is `false` by default, so `wgt` returns to the target list when you log out of a target. Set it to `true` to exit `wgt` instead. If ssh itself fails, for example a connection or approval error (exit status 255), `wgt` stays open so the error remains visible. Edit this setting in the HUML file; the in-app editor does not change it.
 
 ## Target list display
 
