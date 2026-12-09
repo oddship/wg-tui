@@ -88,6 +88,7 @@ func (cfg Config) toMap() map[string]any {
 			"preview_lines":         cfg.UI.PreviewLines,
 			"approval_open_mode":    cfg.UI.ApprovalOpenMode,
 			"approval_open_command": cfg.UI.ApprovalOpenCommand,
+			"quit_after_ssh":        cfg.UI.QuitAfterSSH,
 		},
 		"keys": cfg.Keys.toMap(),
 	}

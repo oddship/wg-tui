@@ -80,6 +80,7 @@ type UIConfig struct {
 	PreviewLines        int    `koanf:"preview_lines"`
 	ApprovalOpenMode    string `koanf:"approval_open_mode"`
 	ApprovalOpenCommand string `koanf:"approval_open_command"`
+	QuitAfterSSH        bool   `koanf:"quit_after_ssh"`
 }
 
 type KeysConfig struct {

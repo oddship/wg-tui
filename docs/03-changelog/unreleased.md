@@ -1,5 +1,11 @@
 # Unreleased
 
+## Changed
+
+- Search is focused on startup, so typing filters targets immediately. Press Escape to use browse shortcuts.
+- `ui.quit_after_ssh: true` exits `wgt` after you log out of an SSH session instead of returning to the target list.
+- `ctrl+j` and `ctrl+k` move the target selection down and up while search is focused.
+
 ## Fixed
 
 - The animated overview holds each screen for five seconds. All three media formats use explicit scene durations so slow capture cannot make the overview race through its screens.
